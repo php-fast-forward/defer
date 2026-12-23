@@ -39,7 +39,9 @@ final class DeferredCallbackListenerProvider implements ListenerProviderInterfac
      */
     public function __construct(
         private ?LoggerInterface $logger = new NullLogger()
-    ) {}
+    ) {
+        $this->logger ??= new NullLogger();
+    }
 
     /**
      * Sets the logger to be used by listeners.
